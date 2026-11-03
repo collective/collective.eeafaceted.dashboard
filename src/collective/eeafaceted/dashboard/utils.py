@@ -7,8 +7,10 @@ from eea.facetednavigation.criteria.interfaces import ICriteria
 from eea.facetednavigation.interfaces import IHidePloneLeftColumn
 from eea.facetednavigation.layout.interfaces import IFacetedLayout
 from eea.facetednavigation.subtypes.interfaces import IFacetedNavigable
+from eea.facetednavigation.subtypes.interfaces import IPossibleFacetedNavigable
 from os import path
 from plone import api
+from zope.interface import alsoProvides
 from zope.interface import noLongerProvides
 
 import json
@@ -59,6 +61,9 @@ def _enableFacetedDashboardFor(
     response_status = obj.REQUEST.RESPONSE.getStatus()
     response_location = obj.REQUEST.RESPONSE.getHeader("location")
     if enable_faceted:
+        # eea.facetednavigation 16 only enables a faceted view on a possible faceted object
+        if not IPossibleFacetedNavigable.providedBy(obj):
+            alsoProvides(obj, IPossibleFacetedNavigable)
         obj.unrestrictedTraverse("@@faceted_subtyper").enable()
 
     if update_layout:

@@ -5,7 +5,7 @@ Changelog
 -------------------
 
 - Skipped the count of countable tabs hidden from the navigation, which raised
-  a JS error (DMS-1267).
+  a JS error.
   [chris-adam]
 
 

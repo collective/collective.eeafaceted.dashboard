@@ -1,0 +1,48 @@
+# Generated from:
+# https://github.com/plone/meta/tree/2.x/src/plone/meta/default
+# See the inline comments on how to expand/tweak this configuration file
+[meta]
+template = "default"
+commit-id = "2.11.1"
+
+[gitignore]
+extra_lines = """
+# buildout local dev (Makefile)
+.plone-version
+.python-version
+CACHEDIR.TAG
+src/*
+!src/collective
+htmlcov/
+*.log
+output.xml
+report.html
+.plone.versioncheck.tracked.json
+"""
+
+[tox]
+use_mxdev = true
+test_matrix = {"6.2" = ["3.14", "3.13", "3.12", "3.11"]}
+test_environment_variables = """
+    zope_i18n_compile_mo_files=true
+    ROBOT_BROWSER=headlessfirefox
+    # Playwright (rfbrowser init) does not know ubuntu-latest 26.04 yet
+    PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu24.04-x64
+"""
+# horse-with-no-namespace: the -nspkg.pth of collective.behavior.talcondition 1.1.3 and
+# collective.excelexport 2.0 (pkg_resources namespaces) bind "collective" to the pkgutil
+# __init__ of collective.eeafaceted.z3ctable at startup, hiding this editable package
+test_deps_additional = """
+    horse-with-no-namespace
+    collective.beaker @ file://{toxinidir}/sources/collective.beaker
+    collective.compoundcriterion @ file://{toxinidir}/sources/collective.compoundcriterion
+    collective.documentgenerator @ file://{toxinidir}/sources/collective.documentgenerator
+    collective.eeafaceted.collectionwidget @ file://{toxinidir}/sources/collective.eeafaceted.collectionwidget
+    collective.eeafaceted.z3ctable @ file://{toxinidir}/sources/collective.eeafaceted.z3ctable
+    collective.fingerpointing @ file://{toxinidir}/sources/collective.fingerpointing
+    eea.facetednavigation @ file://{toxinidir}/sources/eea.facetednavigation
+    imio.helpers @ file://{toxinidir}/sources/imio.helpers
+"""
+
+[pyproject]
+dependencies_ignores = "['plone.app.collection', 'plone.app.relationfield']"

@@ -1,11 +1,10 @@
 *** Settings ***
-Documentation  collective.eeafaceted.dashboard keywords, built on the ui_plone${PLONE_MAJOR}.robot keywords.
-...            Robot Framework 3.1 syntax (FOR ... END; shared with the Plone 4.3 environment, RF 3.2.2).
+Documentation  collective.eeafaceted.dashboard keywords, built on the ui_plone6.robot keywords.
 ...            Fixture (demo profile): faceted folder "Dashboard" (/dashboard) with the collections
 ...            "Every elements" (default), "My elements", "Elements to review" and "Expired elements"
 ...            (the last two show their number of items), widget c1. Paths are relative to the site.
 ...            Selectors: eea.facetednavigation, collective.eeafaceted.* and this package.
-Resource  ui_plone${PLONE_MAJOR}.robot
+Resource  ui_plone6.robot
 
 
 *** Variables ***

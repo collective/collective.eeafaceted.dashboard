@@ -1,6 +1,6 @@
 *** Settings ***
 Documentation  Document generation on the dashboard (demo profile): DashboardPODTemplate and its generation links.
-...            Version-independent: Plone selectors are in ui_plone*.robot.
+...            Plone selectors are in ui_plone6.robot.
 Resource  dashboard.robot
 Test Setup  Open a manager browser
 Test Teardown  Close all browsers

@@ -4,8 +4,8 @@ Changelog
 0.23.3 (unreleased)
 -------------------
 
-- Nothing changed yet.
-
+- Skipped the count of countable tabs hidden from the navigation, which raised a JS error.
+  [chris-adam]
 
 0.23.2 (2026-03-03)
 -------------------

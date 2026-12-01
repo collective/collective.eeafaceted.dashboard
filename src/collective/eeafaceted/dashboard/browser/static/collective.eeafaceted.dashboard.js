@@ -50,9 +50,10 @@ function update_collections_count() {
 function update_tabs_count() {
     $.getJSON($("body").data("baseUrl") + "/@@json_list_countable_tabs", function (data) {
         data.urls.forEach(function(url) {
+            var element = $("#portal-globalnav a[href='" + url + "']");
+            if (!element.length) {return;}  // tab hidden from the navigation
             $.get(url + '/@@json_collections_count', function (response) {
                 try {var info = JSON.parse(response);} catch (error) {return};
-                var element = $("#portal-globalnav a[href='" + url + "']");
                 var itemTotal = 0;
                 info.countByCollection.forEach(function (item) {
                     itemTotal += parseInt(item.count);
